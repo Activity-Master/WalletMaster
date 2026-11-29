@@ -138,4 +138,4 @@ mvn '-DFSDM_DBSERVER=127.0.0.1' '-DFSDM_PASSWORD=fixture-password' '-DFSDM_SSL_M
 
 The shared GraphQL assembler creates missing operation roots for contributed
 extensions, so wallet contributes `extend type Mutation` without redefining
-another module's root. The GuicedEE GraphQL HTTP test covers that composition.
+another module's root. The Guiced GraphQL HTTP test covers that composition.
