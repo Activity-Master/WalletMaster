@@ -42,12 +42,9 @@ public final class WalletService implements IWalletService<WalletService> {
                 request.operationKey());
         return tx.checkAccess(session, call, "wallet.create")
                 .chain(() -> WalletRows.lock(session, id))
-                .chain(() -> session.createNativeQuery(
-                                "select arrangementid from arrangement.arrangement where arrangementid=:id", UUID.class)
-                        .setParameter("id", id)
-                        .getResultList())
+                .chain(() -> new Arrangement().builder(session).find(id).exists())
                 .chain(existing -> {
-                    if (!existing.isEmpty())
+                    if (existing)
                         return tx.balance(session, call, id, "POINTS").replaceWith(new Wallet(id, identity.partyId()));
                     return arrangementType(session, system, "Wallet")
                             .chain(type -> WalletRows.role(
@@ -193,11 +190,9 @@ public final class WalletService implements IWalletService<WalletService> {
             case DEPOSIT -> "WalletDeposit";
             case WITHDRAWAL -> "WalletWithdrawal";
         };
-        return session.createNativeQuery("select eventid from event.event where eventid=:id", UUID.class)
-                .setParameter("id", id)
-                .getResultList()
+        return new Event().builder(session).find(id).exists()
                 .chain(existing -> {
-                    if (!existing.isEmpty())
+                    if (existing)
                         return new WalletAuthority(identity, system)
                                 .event(session, identity.actor(), identity.context(), id)
                                 .chain(() -> session.createNativeQuery(
