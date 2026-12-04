@@ -1,0 +1,40 @@
+{
+  "reflection": [
+    {
+      "type": "com.guicedee.activitymaster.wallet.WalletService",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.wallet.WalletSystem",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.wallet.WalletSystemInstall",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "com.guicedee.activitymaster.wallet.graphql.WalletGraphQLSchemaProvider",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    }
+  ]
+}

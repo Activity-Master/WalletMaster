@@ -1,5 +1,6 @@
 package com.guicedee.activitymaster.wallet.tests;
 
+import com.guicedee.activitymaster.fsdm.db.FsdmSchema;
 import com.guicedee.activitymaster.wallet.*;
 import com.guicedee.activitymaster.ScopedFsdmFixture;
 import com.guicedee.activitymaster.wallet.graphql.WalletGraphQLSchemaProvider;
@@ -18,6 +19,7 @@ import org.hibernate.reactive.mutiny.Mutiny;
 import org.junit.jupiter.api.*;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.images.builder.Transferable;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -65,15 +67,8 @@ class WalletIntegrationTest {
                     + ")");
         }
         for (String name : List.of("16.transactions.sql")) {
-            try (var module = ModuleLayer.boot()
-                            .configuration()
-                            .findModule("com.guicedee.activitymaster.fsdm")
-                            .orElseThrow()
-                            .reference()
-                            .open();
-                    var script = module.open("db/" + name).orElseThrow()) {
-                postgres.copyFileToContainer(Transferable.of(script.readAllBytes()), "/tmp/" + name);
-            }
+            byte[] script = FsdmSchema.read(name).getBytes(StandardCharsets.UTF_8);
+            postgres.copyFileToContainer(Transferable.of(script), "/tmp/" + name);
             var result = postgres.execInContainer(
                     "psql",
                     "-v",
